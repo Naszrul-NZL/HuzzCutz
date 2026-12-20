@@ -1,8 +1,8 @@
 :root {
-  --navy: #173a7a;
-  --navy-deep: #102650;
-  --blue: #3768b5;
-  --cream: #f7f5ef;
+  --navy: #171717;
+  --navy-deep: #080808;
+  --blue: #4a4a4a;
+  --cream: #f7f7f5;
   --ink: #18212f;
   --muted: #657184;
   --line: #dce2eb;
@@ -22,7 +22,7 @@ a { color: inherit; }
 .site-header { background: var(--white); border-bottom: 1px solid var(--line); }
 .header-inner { max-width: 1120px; margin: auto; padding: 1rem 1.25rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 .brand { display: inline-flex; gap: .75rem; align-items: center; text-decoration: none; color: var(--navy-deep); font-weight: 800; font-size: 1.2rem; letter-spacing: -.03em; }
-.brand-mark { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 13px; background: var(--navy); color: white; font-size: .9rem; letter-spacing: .02em; }
+.brand-mark { display: block; width: 44px; height: 44px; object-fit: cover; border-radius: 50%; background: white; }
 .brand small { display: block; font-size: .62rem; letter-spacing: .14em; color: var(--muted); text-transform: uppercase; }
 nav { display: flex; flex-wrap: wrap; gap: .25rem; }
 nav a { text-decoration: none; padding: .55rem .75rem; border-radius: 999px; color: #39465a; font-size: .92rem; }
@@ -41,6 +41,7 @@ h3 { font-size: 1.2rem; margin: 0 0 .5rem; }
 .button.secondary { color: var(--navy); background: transparent; }
 .button.secondary:hover { background: #e9eef7; }
 .hero-panel { padding: 2rem; border-radius: 26px; color: white; background: linear-gradient(145deg, var(--navy), var(--navy-deep)); min-height: 330px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 22px 48px #10265024; }
+.hero-logo { display: block; width: min(190px, 58%); height: auto; margin: 0 auto 1.25rem; border-radius: 14px; }
 .hero-panel .eyebrow, .hero-panel h2 { color: white; }
 .price { font-weight: 800; font-size: clamp(3rem, 8vw, 5.4rem); letter-spacing: -.06em; line-height: 1; }
 .price span { font-size: 1rem; letter-spacing: 0; font-weight: 600; }
@@ -62,12 +63,14 @@ h3 { font-size: 1.2rem; margin: 0 0 .5rem; }
 .service-card .price { font-size: 3rem; color: var(--navy); margin: .5rem 0; }
 .tag { background: #e9eef7; color: var(--navy); border-radius: 99px; padding: .3rem .7rem; font-size: .82rem; font-weight: 700; }
 .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
-.photo-slot { min-height: 230px; background: #e7ebf1; border: 1px dashed #8797ad; border-radius: var(--radius); padding: 1rem; display: flex; align-items: end; color: #3c4c63; }
+.gallery-photo { display: block; width: 100%; height: 360px; object-fit: cover; object-position: center 25%; border-radius: var(--radius); background: #e7ebf1; }
+.gallery-item:nth-child(3) .gallery-photo { object-fit: contain; object-position: center; background: white; }
+.gallery-item { margin: 0; }
+.gallery-item figcaption { padding: .65rem .2rem; color: var(--muted); font-size: .9rem; }
 .photo-slot span { background: #ffffffed; border-radius: 10px; padding: .55rem .7rem; font-size: .87rem; }
 .steps { counter-reset: step; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
 .step { position: relative; padding: 1.4rem; background: white; border: 1px solid var(--line); border-radius: var(--radius); }
 .step:before { counter-increment: step; content: counter(step, decimal-leading-zero); display: block; color: var(--blue); font-weight: 800; font-size: .8rem; letter-spacing: .1em; margin-bottom: 1rem; }
-.placeholder { color: #6b4d08; background: #fff4d7; border: 1px solid #ead18c; padding: .9rem 1rem; border-radius: 12px; }
 .site-footer { background: var(--navy-deep); color: #d8e2f2; }
 .footer-inner { max-width: 1120px; margin: auto; padding: 1.5rem 1.25rem; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; font-size: .9rem; }
 .footer-inner strong { color: white; }
@@ -79,5 +82,6 @@ h3 { font-size: 1.2rem; margin: 0 0 .5rem; }
   .hero, .content-grid { grid-template-columns: 1fr; }
   .hero { min-height: 0; }
   .hero-panel { min-height: 260px; }
+  .gallery-photo { height: auto; aspect-ratio: 4 / 5; }
   .grid, .gallery-grid, .steps { grid-template-columns: 1fr; }
 }
